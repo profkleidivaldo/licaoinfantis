@@ -19,18 +19,28 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 340
+    env:
+      TEM_IA: ${{ secrets.GROQ_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: Buscar, traduzir e salvar as lições
+      - name: Instalar Pillow (reduz as imagens)
+        run: pip install pillow
+      - name: Instalar tradutor gratuito (Argos) — só se não houver chave do Groq
+        if: env.TEM_IA != 'true'
+        run: pip install argostranslate
+        continue-on-error: true
+      - name: Buscar, traduzir, criar quizzes e salvar (Jardim e Primários)
+        timeout-minutes: 240
         env:
-          # Opcional: crie o segredo ANTHROPIC_API_KEY em Settings → Secrets → Actions
-          # para traduzir com o Claude (melhor para crianças). Sem ele usa o Google Tradutor gratuito.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python tools/gerar_infantil.py auto
+          TRADUTOR: ${{ secrets.GROQ_API_KEY != '' && 'ia' || 'argos' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SEMANAS_IA: '1'   # semanas por nível que a IA processa a cada execução (aumente para 2 ou 3 se a cota do Groq sobrar)
+        run: python -u tools/gerar_infantil.py auto
       - name: Salvar alterações
+        if: always()   # salva o progresso mesmo se a etapa anterior parar no meio
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -A
