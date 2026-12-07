@@ -34,3 +34,11 @@ python -m http.server 8000                  # abrir http://localhost:8000
 - A tradução é automática: vale uma revisão rápida do professor, principalmente nas perguntas e atividades.
 - O endereço da API e a forma do JSON foram observados na página de uma lição (`2026-04-pr/05`). Se a Adventech mudar o formato, ajuste `blocos()` em `tools/gerar_infantil.py`.
 - Códigos de nível (`bg`, `kd`, `pr`) vieram dos links que você enviou; `jr` é tentativa e é ignorado se não existir. Edite `NIVEIS` no script para ajustar.
+
+## Editar tradução e adicionar vídeos (modo professor)
+1. Abra o app no celular/computador do professor e acesse `…/#prof` e digite a senha (o desbloqueio vale só até fechar o app ou tocar em "Sair e bloquear").
+2. Em qualquer dia aparece o botão **✏️ Editar**. Cada parágrafo vira uma caixa de texto e aparece o campo **Adicionar vídeo** (cole o link do YouTube).
+3. As mudanças aparecem na hora neste aparelho. Toque em **☁️ Publicar** para enviar ao GitHub; em ~1 minuto todos veem.
+   - Primeira vez: ⚙️ → repositório (`usuario/repo`), branch e um token fine-grained com **Contents: Read and write** só para este repositório. O token fica só no aparelho.
+   - Sem token: ⚙️ → "Baixar arquivo" e envie como `data/infantil/_edicoes.json`.
+4. As correções ficam em `data/infantil/_edicoes.json`, que o gerador automático nunca altera. Cada texto é ligado ao original em inglês, então sobrevivem se a lição for gerada de novo.
