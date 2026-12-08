@@ -7,7 +7,7 @@
 const SHELL = "kids-shell-v9";   // suba este número sempre que mudar o visual
 const IMGC = "kids-img-v1";
 const FONTC = "kids-font-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./edicao.js", "./icon.svg",
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./config.js", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./icon-maskable-512.png", "./data/infantil/index.json"];
 
 // figurinhas do álbum: guardadas já na instalação, para aparecerem também sem internet
@@ -48,7 +48,7 @@ self.addEventListener("fetch", e => {
   }
   // página principal e arquivos do app: sempre tenta a versão nova primeiro
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html") ||
-      url.pathname.endsWith("/config.js") || url.pathname.endsWith("/edicao.js") || url.pathname.endsWith("/manifest.webmanifest") || url.pathname.includes("/data/")) {
+      url.pathname.endsWith("/config.js") || url.pathname.endsWith("/manifest.webmanifest") || url.pathname.includes("/data/")) {
     e.respondWith(netFirst(req, "./index.html"));
     return;
   }
